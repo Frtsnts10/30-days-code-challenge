@@ -11,12 +11,12 @@ Every project here is:
 
 ## 📅 Progress
 
-`1 / 30` ▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+`2 / 30` ▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
 | 01 | [Bulk File Renamer](day01-bulk-file-renamer) — rename hundreds of files with templates, regex, preview, progress bar and undo | Python | ✅ |
-| 02 | System Monitor & Alert — colourful RAM/CPU/disk monitor with alerts | Bash | ⏳ |
+| 02 | [System Monitor & Alert](day02-system-monitor-alert) — live CPU/RAM/swap/disk dashboard with thresholds, sustained alerts, log, desktop & hook notifications | Bash | ✅ |
 | 03 | Image Compressor CLI — before/after size and savings % | Node.js | ⏳ |
 | 04 | Auto-Backup Directory — zipped backups with 7-day rotation | Bash / PowerShell | ⏳ |
 | 05 | Markdown to HTML Converter — fast, with a modern built-in template | Go | ⏳ |
