@@ -11,14 +11,14 @@ Every project here is:
 
 ## 📅 Progress
 
-`3 / 30` ▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░
+`4 / 30` ▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
 | 01 | [Bulk File Renamer](day01-bulk-file-renamer) — rename hundreds of files with templates, regex, preview, progress bar and undo | Python | ✅ |
 | 02 | [System Monitor & Alert](day02-system-monitor-alert) — live CPU/RAM/swap/disk dashboard with thresholds, sustained alerts, log, desktop & hook notifications | Bash | ✅ |
 | 03 | Image Compressor CLI — before/after size and savings % | Node.js | ⏳ |
-| 04 | Auto-Backup Directory — zipped backups with 7-day rotation | Bash / PowerShell | ⏳ |
+| 04 | [Auto-Backup Directory](day04-auto-backup) — timestamped zip backups with integrity check, excludes, dry-run and 7-day rotation | Bash | ✅ |
 | 05 | [Markdown to HTML Converter](day05-markdown-to-html) — zero-dependency Go parser (GFM tables, task lists, alerts) with a responsive light/dark template, TOC, folder mode and watch mode | Go | ✅ |
 | 06 | Password Generator & Vault — interactive CLI with encrypted storage | Python | ⏳ |
 | 07 | Broken Link Checker — async crawler with CSV report | Python | ⏳ |
