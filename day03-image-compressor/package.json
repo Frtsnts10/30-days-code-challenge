@@ -1,0 +1,14 @@
+{
+  "name": "image-compressor-cli",
+  "version": "1.0.0",
+  "description": "Compress JPEG, PNG, WebP and AVIF images from the terminal and see size before/after and percentage saved.",
+  "main": "src/compress.js",
+  "bin": { "imgsqueeze": "bin/imgsqueeze.js" },
+  "scripts": {
+    "start": "node bin/imgsqueeze.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": { "sharp": "^0.35.6" }
+}
