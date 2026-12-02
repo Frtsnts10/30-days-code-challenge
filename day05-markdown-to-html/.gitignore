@@ -1,0 +1,7 @@
+# Built binaries
+/md2html
+/md2html.exe
+
+# Generated pages (keep the embedded template)
+*.html
+!internal/render/template.html
