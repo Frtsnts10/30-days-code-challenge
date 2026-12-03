@@ -1,0 +1,3 @@
+*.enc
+.env
+.pytest_cache/

@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`5 / 30` ▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░
+`6 / 30` ▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -20,7 +20,7 @@ Every project here is:
 | 03 | [Image Compressor CLI](day03-image-compressor) — compress JPEG/PNG/WebP/AVIF with before/after size, savings %, resize, format conversion, dry-run and JSON output | Node.js / sharp | ✅ |
 | 04 | [Auto-Backup Directory](day04-auto-backup) — timestamped zip backups with integrity check, excludes, dry-run and 7-day rotation | Bash | ✅ |
 | 05 | [Markdown to HTML Converter](day05-markdown-to-html) — zero-dependency Go parser (GFM tables, task lists, alerts) with a responsive light/dark template, TOC, folder mode and watch mode | Go | ✅ |
-| 06 | Password Generator & Vault — interactive CLI with encrypted storage | Python | ⏳ |
+| 06 | [Password Generator & Vault](day06-password-vault) — secure generator with strength meter and an interactive vault encrypted with scrypt + Fernet (AES/HMAC) | Python / cryptography / Rich | ✅ |
 | 07 | Broken Link Checker — async crawler with CSV report | Python | ⏳ |
 | 08 | Weather CLI — OpenWeather API with pretty terminal tables | Rust | ⏳ |
 | 09 | Media Downloader — yt-dlp with auto-naming and private-video handling | Python | ⏳ |
