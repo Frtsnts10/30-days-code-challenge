@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`6 / 30` ▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░
+`7 / 30` ▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -21,7 +21,7 @@ Every project here is:
 | 04 | [Auto-Backup Directory](day04-auto-backup) — timestamped zip backups with integrity check, excludes, dry-run and 7-day rotation | Bash | ✅ |
 | 05 | [Markdown to HTML Converter](day05-markdown-to-html) — zero-dependency Go parser (GFM tables, task lists, alerts) with a responsive light/dark template, TOC, folder mode and watch mode | Go | ✅ |
 | 06 | [Password Generator & Vault](day06-password-vault) — secure generator with strength meter and an interactive vault encrypted with scrypt + Fernet (AES/HMAC) | Python / cryptography / Rich | ✅ |
-| 07 | Broken Link Checker — async crawler with CSV report | Python | ⏳ |
+| 07 | [Broken Link Checker](day07-broken-link-checker) — async crawler (aiohttp) that checks internal & external links with retries, robots.txt support and a CSV report | Python / aiohttp / Rich | ✅ |
 | 08 | Weather CLI — OpenWeather API with pretty terminal tables | Rust | ⏳ |
 | 09 | Media Downloader — yt-dlp with auto-naming and private-video handling | Python | ⏳ |
 | 10 | Currency Converter API — REST API with rate limiting and caching | Go | ⏳ |
