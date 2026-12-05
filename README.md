@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`7 / 30` ▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░
+`8 / 30` ▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -22,7 +22,7 @@ Every project here is:
 | 05 | [Markdown to HTML Converter](day05-markdown-to-html) — zero-dependency Go parser (GFM tables, task lists, alerts) with a responsive light/dark template, TOC, folder mode and watch mode | Go | ✅ |
 | 06 | [Password Generator & Vault](day06-password-vault) — secure generator with strength meter and an interactive vault encrypted with scrypt + Fernet (AES/HMAC) | Python / cryptography / Rich | ✅ |
 | 07 | [Broken Link Checker](day07-broken-link-checker) — async crawler (aiohttp) that checks internal & external links with retries, robots.txt support and a CSV report | Python / aiohttp / Rich | ✅ |
-| 08 | Weather CLI — OpenWeather API with pretty terminal tables | Rust | ⏳ |
+| 08 | [Weather CLI](day08-weather-cli) — OpenWeather current conditions + 5-day forecast in pretty terminal tables, multi-city, coords, JSON output, retries and friendly errors | Rust | ✅ |
 | 09 | Media Downloader — yt-dlp with auto-naming and private-video handling | Python | ⏳ |
 | 10 | Currency Converter API — REST API with rate limiting and caching | Go | ⏳ |
 | 11 | News Scraper to Dashboard — scraped news as a static card dashboard | JavaScript / Puppeteer | ⏳ |
