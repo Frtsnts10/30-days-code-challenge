@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`9 / 30` ▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░
+`10 / 30` ▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -24,7 +24,7 @@ Every project here is:
 | 07 | [Broken Link Checker](day07-broken-link-checker) — async crawler (aiohttp) that checks internal & external links with retries, robots.txt support and a CSV report | Python / aiohttp / Rich | ✅ |
 | 08 | [Weather CLI](day08-weather-cli) — OpenWeather current conditions + 5-day forecast in pretty terminal tables, multi-city, coords, JSON output, retries and friendly errors | Rust | ✅ |
 | 09 | [Media Downloader](day09-media-downloader) — yt-dlp wrapper with auto-naming, audio mode, batch/playlists, archive, retries and friendly handling of private / age-restricted / geo-blocked videos | Python / yt-dlp / Rich | ✅ |
-| 10 | Currency Converter API — REST API with rate limiting and caching | Go | ⏳ |
+| 10 | [Currency Converter API](day10-currency-converter-api) — stdlib-only REST API with live rates, TTL cache with stale-on-error, per-IP token-bucket rate limiting, multi-target conversion and structured JSON | Go | ✅ |
 | 11 | News Scraper to Dashboard — scraped news as a static card dashboard | JavaScript / Puppeteer | ⏳ |
 | 12 | Personal Finance CLI — interactive menu and monthly reports | C++ | ⏳ |
 | 13 | Pomodoro Timer CLI — animated countdown and notifications | Python / Ruby | ⏳ |
