@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`11 / 30` ▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░
+`12 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -26,7 +26,7 @@ Every project here is:
 | 09 | [Media Downloader](day09-media-downloader) — yt-dlp wrapper with auto-naming, audio mode, batch/playlists, archive, retries and friendly handling of private / age-restricted / geo-blocked videos | Python / yt-dlp / Rich | ✅ |
 | 10 | [Currency Converter API](day10-currency-converter-api) — stdlib-only REST API with live rates, TTL cache with stale-on-error, per-IP token-bucket rate limiting, multi-target conversion and structured JSON | Go | ✅ |
 | 11 | [News Scraper to Dashboard](day11-news-dashboard) — Puppeteer scraper (Hacker News, Lobsters or any site via CSS selectors) that builds a static, responsive card dashboard with search, filters, sorting and dark mode | JavaScript / Puppeteer | ✅ |
-| 12 | Personal Finance CLI — interactive menu and monthly reports | C++ | ⏳ |
+| 12 | [Personal Finance CLI](day12-personal-finance-cli) — dependency-free tracker with interactive menu and scriptable commands, monthly reports with category bars, savings rate, month overview and CSV export | C++17 | ✅ |
 | 13 | Pomodoro Timer CLI — animated countdown and notifications | Python / Ruby | ⏳ |
 | 14 | QR Code Generator Web — single-page app with download | HTML / JS / Tailwind | ⏳ |
 | 15 | Local LAN Chat App — modern dark-mode desktop chat | Python / CustomTkinter | ⏳ |
