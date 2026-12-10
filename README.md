@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`12 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░
+`13 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -27,7 +27,7 @@ Every project here is:
 | 10 | [Currency Converter API](day10-currency-converter-api) — stdlib-only REST API with live rates, TTL cache with stale-on-error, per-IP token-bucket rate limiting, multi-target conversion and structured JSON | Go | ✅ |
 | 11 | [News Scraper to Dashboard](day11-news-dashboard) — Puppeteer scraper (Hacker News, Lobsters or any site via CSS selectors) that builds a static, responsive card dashboard with search, filters, sorting and dark mode | JavaScript / Puppeteer | ✅ |
 | 12 | [Personal Finance CLI](day12-personal-finance-cli) — dependency-free tracker with interactive menu and scriptable commands, monthly reports with category bars, savings rate, month overview and CSV export | C++17 | ✅ |
-| 13 | Pomodoro Timer CLI — animated countdown and notifications | Python / Ruby | ⏳ |
+| 13 | [Pomodoro Timer CLI](day13-pomodoro-timer) — dependency-free timer with animated spinner and progress bar, pause/skip/quit controls, configurable cycles, sound and desktop notifications | Python | ✅ |
 | 14 | QR Code Generator Web — single-page app with download | HTML / JS / Tailwind | ⏳ |
 | 15 | Local LAN Chat App — modern dark-mode desktop chat | Python / CustomTkinter | ⏳ |
 | 16 | Todo List REST API — JWT auth, validation, Swagger UI | Node.js / Express / MongoDB | ⏳ |
