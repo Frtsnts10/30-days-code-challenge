@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`13 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░
+`14 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -28,7 +28,7 @@ Every project here is:
 | 11 | [News Scraper to Dashboard](day11-news-dashboard) — Puppeteer scraper (Hacker News, Lobsters or any site via CSS selectors) that builds a static, responsive card dashboard with search, filters, sorting and dark mode | JavaScript / Puppeteer | ✅ |
 | 12 | [Personal Finance CLI](day12-personal-finance-cli) — dependency-free tracker with interactive menu and scriptable commands, monthly reports with category bars, savings rate, month overview and CSV export | C++17 | ✅ |
 | 13 | [Pomodoro Timer CLI](day13-pomodoro-timer) — dependency-free timer with animated spinner and progress bar, pause/skip/quit controls, configurable cycles, sound and desktop notifications | Python | ✅ |
-| 14 | QR Code Generator Web — single-page app with download | HTML / JS / Tailwind | ⏳ |
+| 14 | [QR Code Generator Web](day14-qr-code-generator) — offline-ready single-page app: text/URL, Wi-Fi and email QR codes, custom colours and module shapes, PNG/SVG download, copy to clipboard, dark mode | HTML / JS / CSS | ✅ |
 | 15 | Local LAN Chat App — modern dark-mode desktop chat | Python / CustomTkinter | ⏳ |
 | 16 | Todo List REST API — JWT auth, validation, Swagger UI | Node.js / Express / MongoDB | ⏳ |
 | 17 | Disk Space Analyzer — terminal bar chart of the largest folders | Rust / Go | ⏳ |

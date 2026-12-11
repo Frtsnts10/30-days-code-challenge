@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Studio · QR Code Generator</title>
+<meta name="description" content="Generate QR codes from text, URLs, Wi-Fi details or email. Customise colours and style, then download as PNG or SVG.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"></span> QR Studio</div>
+  <button id="theme" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+</header>
+
+<main class="layout">
+  <section class="card" aria-labelledby="h-content">
+    <h1 id="h-content">Create your QR code</h1>
+    <p class="muted">Everything runs in your browser. Nothing is uploaded.</p>
+
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-type="text" aria-selected="true">Text / URL</button>
+      <button role="tab" data-type="wifi" aria-selected="false">Wi-Fi</button>
+      <button role="tab" data-type="email" aria-selected="false">Email</button>
+    </div>
+
+    <div class="pane" data-pane="text">
+      <label for="text">Text or URL</label>
+      <textarea id="text" rows="4" placeholder="https://example.com" autofocus></textarea>
+      <div class="meta"><span id="count">0 characters</span><button type="button" id="clear" class="link">Clear</button></div>
+    </div>
+
+    <div class="pane" data-pane="wifi" hidden>
+      <label for="ssid">Network name (SSID)</label>
+      <input id="ssid" type="text" autocomplete="off">
+      <label for="wpass">Password</label>
+      <input id="wpass" type="text" autocomplete="off">
+      <label for="wsec">Security</label>
+      <select id="wsec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">None (open network)</option></select>
+      <label class="check"><input id="whidden" type="checkbox"> Hidden network</label>
+    </div>
+
+    <div class="pane" data-pane="email" hidden>
+      <label for="eto">To</label>
+      <input id="eto" type="email" placeholder="name@example.com">
+      <label for="esub">Subject</label>
+      <input id="esub" type="text">
+      <label for="ebody">Message</label>
+      <textarea id="ebody" rows="3"></textarea>
+    </div>
+
+    <details class="opts" open>
+      <summary>Style</summary>
+      <div class="grid">
+        <div><label for="fg">Foreground</label><input id="fg" type="color" value="#111827"></div>
+        <div><label for="bg">Background</label><input id="bg" type="color" value="#ffffff"></div>
+        <div><label for="size">Size <output id="sizeOut">320</output> px</label><input id="size" type="range" min="128" max="1024" step="16" value="320"></div>
+        <div><label for="margin">Quiet zone <output id="marginOut">4</output></label><input id="margin" type="range" min="0" max="10" step="1" value="4"></div>
+        <div><label for="ec">Error correction</label>
+          <select id="ec"><option value="L">Low (7%)</option><option value="M" selected>Medium (15%)</option><option value="Q">Quartile (25%)</option><option value="H">High (30%)</option></select></div>
+        <div><label for="shape">Module shape</label>
+          <select id="shape"><option value="square">Square</option><option value="round">Rounded</option><option value="dot">Dots</option></select></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card preview" aria-labelledby="h-prev">
+    <h2 id="h-prev">Preview</h2>
+    <div class="stage" id="stage">
+      <canvas id="canvas" width="320" height="320" aria-label="Generated QR code"></canvas>
+      <p id="empty" class="muted">Type something to generate a QR code.</p>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button id="dl-png" class="btn primary" type="button" disabled>Download PNG</button>
+      <button id="dl-svg" class="btn" type="button" disabled>Download SVG</button>
+      <button id="copy" class="btn" type="button" disabled>Copy image</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Day 14 / 30 · QR encoder by Kazuhiko Arase (MIT) · “QR Code” is a registered trademark of DENSO WAVE INCORPORATED</footer>
+
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
