@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`14 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░
+`15 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -29,7 +29,7 @@ Every project here is:
 | 12 | [Personal Finance CLI](day12-personal-finance-cli) — dependency-free tracker with interactive menu and scriptable commands, monthly reports with category bars, savings rate, month overview and CSV export | C++17 | ✅ |
 | 13 | [Pomodoro Timer CLI](day13-pomodoro-timer) — dependency-free timer with animated spinner and progress bar, pause/skip/quit controls, configurable cycles, sound and desktop notifications | Python | ✅ |
 | 14 | [QR Code Generator Web](day14-qr-code-generator) — offline-ready single-page app: text/URL, Wi-Fi and email QR codes, custom colours and module shapes, PNG/SVG download, copy to clipboard, dark mode | HTML / JS / CSS | ✅ |
-| 15 | Local LAN Chat App — modern dark-mode desktop chat | Python / CustomTkinter | ⏳ |
+| 15 | [Local LAN Chat App](day15-lan-chat) — threaded TCP server and dark-mode CustomTkinter client with chat bubbles, live online list, unique nicknames, input validation and friendly errors | Python / CustomTkinter | ✅ |
 | 16 | Todo List REST API — JWT auth, validation, Swagger UI | Node.js / Express / MongoDB | ⏳ |
 | 17 | Disk Space Analyzer — terminal bar chart of the largest folders | Rust / Go | ⏳ |
 | 18 | Link in Bio Builder — aesthetic, mobile-first link page generator | HTML / CSS / JS | ⏳ |
