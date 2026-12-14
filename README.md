@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`16 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░
+`17 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -31,7 +31,7 @@ Every project here is:
 | 14 | [QR Code Generator Web](day14-qr-code-generator) — offline-ready single-page app: text/URL, Wi-Fi and email QR codes, custom colours and module shapes, PNG/SVG download, copy to clipboard, dark mode | HTML / JS / CSS | ✅ |
 | 15 | [Local LAN Chat App](day15-lan-chat) — threaded TCP server and dark-mode CustomTkinter client with chat bubbles, live online list, unique nicknames, input validation and friendly errors | Python / CustomTkinter | ✅ |
 | 16 | [Todo List REST API](day16-todo-rest-api) — per-user todos with JWT auth, Zod validation, filtering/search/sort/pagination, rate limiting and Swagger UI; includes an in-memory store for tests and demos | Node.js / Express / MongoDB | ✅ |
-| 17 | Disk Space Analyzer — terminal bar chart of the largest folders | Rust / Go | ⏳ |
+| 17 | [Disk Space Analyzer](day17-disk-space-analyzer) — concurrent, dependency-free scanner with colour-coded bar charts of the largest folders, biggest files and file-type breakdown, excludes and JSON output | Go | ✅ |
 | 18 | Link in Bio Builder — aesthetic, mobile-first link page generator | HTML / CSS / JS | ⏳ |
 | 19 | URL Shortener Fullstack — short links with click statistics | FastAPI / SQLite / Jinja2 | ⏳ |
 | 20 | Smart Git Commit CLI — AI-written conventional commit messages | Node.js / OpenAI API | ⏳ |
