@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audiobook Studio</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>📖 Audiobook Studio</h1>
+    <p class="sub">Turn any text file into an MP3 audiobook.</p>
+  </header>
+
+  <form id="form" class="card" novalidate>
+    <label id="drop" class="drop" tabindex="0">
+      <input id="file" type="file" name="file" accept=".txt,.text,.md" hidden>
+      <span class="icon">📄</span>
+      <strong id="dropTitle">Drop a .txt file here</strong>
+      <small id="dropHint">or click to browse (max 2 MB)</small>
+    </label>
+
+    <div class="or">or paste text</div>
+    <textarea id="text" name="text" rows="7" placeholder="Paste your story, article or notes…"></textarea>
+    <div class="count"><span id="count">0</span> / {{ "{:,}".format(max_chars) }} characters</div>
+
+    <div class="grid">
+      <label>Language
+        <select name="lang" id="lang">
+          {% for code, name in languages.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Voice engine
+        <select name="engine" id="engine"></select>
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" name="slow" value="1"> Slower, clearer speech</label>
+
+    <button id="go" class="btn" type="submit">Convert to audio</button>
+    <p id="error" class="error" role="alert" hidden></p>
+  </form>
+
+  <section id="progress" class="card" hidden aria-live="polite">
+    <div class="spin"></div>
+    <p id="progText">Preparing…</p>
+    <div class="bar"><div id="barFill"></div></div>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <h2>✅ Your audiobook is ready</h2>
+    <audio id="player" controls preload="metadata"></audio>
+    <a id="dl" class="btn" href="#">⬇ Download</a>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
