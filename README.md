@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`18 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░
+`19 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -41,7 +41,7 @@ Every project here is:
 | 24 | Expense Tracker Dashboard — LocalStorage state with charts | React | ⏳ |
 | 25 | Clipboard History Manager — system-tray clipboard history | Python / C# | ⏳ |
 | 26 | [Text-to-Speech Audiobook Web](day26-tts-audiobook-web) — upload a TXT or paste text, convert to MP3 with gTTS (online) or pyttsx3 (offline), live progress, in-browser player and download, dark mode | Python / Flask | ✅ |
-| 27 | Ngrok-clone Lite — TCP tunnelling to expose local ports | Go | ⏳ |
+| 27 | [Ngrok-clone Lite](day27-ngrok-clone-lite) — dependency-free reverse TCP tunnel: relay server + client with token auth, port allow-list, concurrent connections, heartbeats and auto-reconnect | Go | ✅ |
 | 28 | P2P File Drop — share files across devices on the same Wi-Fi | Python | ⏳ |
 | 29 | AI Chat UI — ChatGPT-style interface with markdown rendering | React / Node.js | ⏳ |
 | 30 | Portfolio Auto-Generator — builds a portfolio page from all 29 projects | Bash | ⏳ |
