@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Drop</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1b2230;--muted:#6b7487;--line:#e3e7f0;--accent:#4f6ef7;--accent2:#7c4dff;--ok:#16a34a;--bad:#dc2626}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1320;--card:#181d2e;--text:#e8ebf5;--muted:#8b94ab;--line:#262d44;--accent:#7b93ff;--accent2:#a78bfa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{margin:8px 0 2px;font-size:1.8rem}
+.sub{color:var(--muted);margin:0 0 20px}
+.drop{border:2px dashed var(--line);background:var(--card);border-radius:18px;padding:36px 16px;text-align:center;cursor:pointer;transition:.2s}
+.drop.over,.drop:hover,.drop:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
+.drop .icon{font-size:2.6rem}
+.drop b{color:var(--accent)}
+.btn{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--bad);border:1px solid var(--line)}
+h2{font-size:1.1rem;margin:28px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.card .meta{flex:1;min-width:0}
+.name{font-weight:600;overflow-wrap:anywhere}
+.small{color:var(--muted);font-size:.85rem}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .15s}
+.err{color:var(--bad)}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.actions{display:flex;gap:8px;flex-shrink:0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw}
+#toast.show{opacity:1}
+@media (max-width:520px){.card{flex-wrap:wrap}.actions{width:100%}.actions .btn{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+<main>
+  <h1>📡 File Drop</h1>
+  <p class="sub">Send files to every device on this Wi-Fi. Drop here, then open this page on another device to download.</p>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files to upload">
+    <div class="icon">⬆️</div>
+    <p><b>Tap to choose files</b> or drag &amp; drop them here</p>
+    <p class="small" id="limit"></p>
+    <input type="file" id="picker" multiple hidden>
+  </div>
+
+  <div id="uploads"></div>
+
+  <h2>Shared files <span class="small" id="count"></span></h2>
+  <div id="files"></div>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let maxSize = 0;
+
+function human(n){
+  const u=["B","KB","MB","GB"];let i=0;
+  while(n>=1024&&i<u.length-1){n/=1024;i++}
+  return (i?n.toFixed(1):n)+" "+u[i];
+}
+function toast(msg){
+  const t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),3000);
+}
+function el(tag,cls,text){
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!==undefined)e.textContent=text;
+  return e;
+}
+
+function upload(file){
+  const card=el("div","card"), meta=el("div","meta");
+  const name=el("div","name",file.name), info=el("div","small","Waiting…");
+  const bar=el("div","bar"), fill=el("i");
+  bar.append(fill);meta.append(name,info,bar);card.append(meta);
+  $("uploads").prepend(card);
+
+  const fail=msg=>{info.textContent="✗ "+msg;info.classList.add("err");bar.remove();
+    setTimeout(()=>card.remove(),8000)};
+  if(maxSize&&file.size>maxSize)return fail("Too large (limit "+human(maxSize)+")");
+
+  const xhr=new XMLHttpRequest();
+  xhr.open("POST","/api/upload");
+  xhr.setRequestHeader("X-Filename",encodeURIComponent(file.name));
+  xhr.upload.onprogress=e=>{
+    if(!e.lengthComputable)return;
+    fill.style.width=(e.loaded/e.total*100)+"%";
+    info.textContent=human(e.loaded)+" / "+human(e.total);
+  };
+  xhr.onload=()=>{
+    if(xhr.status===201){info.textContent="✓ Sent ("+human(file.size)+")";fill.style.width="100%";
+      setTimeout(()=>card.remove(),2500);refresh();}
+    else{let m="Upload failed";try{m=JSON.parse(xhr.responseText).error}catch(_){}fail(m)}
+  };
+  xhr.onerror=()=>fail("Connection lost");
+  xhr.send(file);
+}
+
+function render(files){
+  const box=$("files");box.replaceChildren();
+  $("count").textContent=files.length?files.length+" file"+(files.length>1?"s":""):"";
+  if(!files.length){box.append(el("div","empty","Nothing shared yet."));return}
+  for(const f of files){
+    const card=el("div","card"), meta=el("div","meta");
+    meta.append(el("div","name",f.name),
+      el("div","small",human(f.size)+" · "+new Date(f.modified*1000).toLocaleString()));
+    const dl=el("a","btn","Download");
+    dl.href="/files/"+encodeURIComponent(f.name);dl.setAttribute("download",f.name);
+    const rm=el("button","btn ghost","Delete");
+    rm.onclick=async()=>{
+      if(!confirm("Delete "+f.name+"?"))return;
+      try{
+        const r=await fetch("/api/files/"+encodeURIComponent(f.name),{method:"DELETE"});
+        if(!r.ok)throw new Error((await r.json()).error);
+        toast("Deleted");refresh();
+      }catch(e){toast("Could not delete: "+e.message)}
+    };
+    const actions=el("div","actions");actions.append(dl,rm);
+    card.append(meta,actions);box.append(card);
+  }
+}
+
+let lastJson="";
+async function refresh(){
+  try{
+    const r=await fetch("/api/files");
+    const text=await r.text();
+    if(text===lastJson)return;
+    lastJson=text;
+    const data=JSON.parse(text);
+    maxSize=data.max_size;$("limit").textContent="Max file size: "+human(maxSize);
+    render(data.files);
+  }catch(_){/* server briefly unreachable; retry on next tick */}
+}
+
+const picker=$("picker"),drop=$("drop");
+drop.onclick=()=>picker.click();
+drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();picker.click()}};
+picker.onchange=()=>{[...picker.files].forEach(upload);picker.value=""};
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>[...e.dataTransfer.files].forEach(upload));
+
+refresh();setInterval(refresh,2500);
+</script>
+</body>
+</html>
