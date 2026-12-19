@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`20 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░
+`21 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -43,7 +43,7 @@ Every project here is:
 | 26 | [Text-to-Speech Audiobook Web](day26-tts-audiobook-web) — upload a TXT or paste text, convert to MP3 with gTTS (online) or pyttsx3 (offline), live progress, in-browser player and download, dark mode | Python / Flask | ✅ |
 | 27 | [Ngrok-clone Lite](day27-ngrok-clone-lite) — dependency-free reverse TCP tunnel: relay server + client with token auth, port allow-list, concurrent connections, heartbeats and auto-reconnect | Go | ✅ |
 | 28 | [P2P File Drop](day28-p2p-file-drop) — dependency-free local web app to send/receive files on the same Wi-Fi: drag & drop, live upload progress, auto-refreshing list, size limit, optional auto-delete, dark mode | Python | ✅ |
-| 29 | AI Chat UI — ChatGPT-style interface with markdown rendering | React / Node.js | ⏳ |
+| 29 | [AI Chat UI](day29-ai-chat-ui) — ChatGPT-style interface with streaming answers from any OpenAI-compatible API, markdown + syntax-highlighted code, multiple saved chats, demo mode, dark mode | React / Node.js | ✅ |
 | 30 | Portfolio Auto-Generator — builds a portfolio page from all 29 projects | Bash | ⏳ |
 
 ## 🗂️ Repository layout
