@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Stats for {{ link.code }}{% endblock %}
+{% block body %}
+<div class="card">
+  {% if created %}<p class="ok">✔ Short link created!</p>{% endif %}
+  <div class="row" style="align-items:center"><a href="/{{ link.code }}" target="_blank" rel="noopener" style="font-size:1.3em;flex:1">{{ short }}</a>
+    <button class="ghost" type="button" data-copy="{{ short }}">Copy</button></div>
+  <div class="mut" style="word-break:break-all">→ {{ link.url }}</div>
+  <div class="mut">Created {{ link.created_at[:16].replace('T',' ') }} UTC</div>
+</div>
+<div class="card"><div class="mut">Total clicks</div><div class="big">{{ total }}</div></div>
+<div class="card"><strong>Clicks per day (last {{ bars|length }} days)</strong>
+  <svg viewBox="0 0 {{ bars|length * 40 }} 130" width="100%" role="img" aria-label="Clicks per day bar chart">
+  {% for b in bars %}{% set x = loop.index0 * 40 %}
+    <rect class="bar" x="{{ x + 6 }}" y="{{ 100 - b.h }}" width="28" height="{{ b.h if b.n else 1 }}" rx="3"><title>{{ b.day }}: {{ b.n }}</title></rect>
+    {% if b.n %}<text x="{{ x + 20 }}" y="{{ 96 - b.h }}" text-anchor="middle">{{ b.n }}</text>{% endif %}
+    <text x="{{ x + 20 }}" y="116" text-anchor="middle">{{ b.day[8:] }}</text>
+  {% endfor %}</svg>
+</div>
+<div class="card"><strong>Last referrers</strong>
+  {% if recent %}<table><tr><th>When (UTC)</th><th>Referrer</th></tr>
+  {% for c in recent %}<tr><td>{{ c.clicked_at[:19].replace('T',' ') }}</td><td style="word-break:break-all">{{ c.referrer or '— direct / unknown —' }}</td></tr>{% endfor %}</table>
+  {% else %}<p class="mut">No clicks yet.</p>{% endif %}
+</div>
+<p><a href="/">← All links</a></p>
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied!'; } catch (e) { b.textContent = 'Press Ctrl+C'; }
+  setTimeout(() => b.textContent = 'Copy', 1500);
+}));
+</script>
+{% endblock %}

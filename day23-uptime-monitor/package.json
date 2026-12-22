@@ -1,0 +1,10 @@
+{
+  "name": "day23-uptime-monitor",
+  "version": "1.0.0",
+  "description": "Self-hosted uptime monitor with a live dashboard",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js", "test": "node --test test/*.test.js" },
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": { "chart.js": "^4.4.0", "express": "^4.19.2" }
+}

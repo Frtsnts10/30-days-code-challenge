@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis Cache Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" v-cloak>
+  <header class="top">
+    <button class="icon only-mobile" @click="sidebar=!sidebar" aria-label="Toggle keys">☰</button>
+    <h1>🧰 Redis Dashboard</h1>
+    <span class="grow"></span>
+    <label class="dbsel">DB
+      <select v-model.number="db" @change="switchDb">
+        <option v-for="n in info.databases || 16" :key="n-1" :value="n-1">{{ n-1 }}{{ keyspaceCount(n-1) }}</option>
+      </select>
+    </label>
+    <button @click="tab='info'; sel=null">Server</button>
+    <button class="danger" @click="askFlush">Flush DB</button>
+    <button class="icon" @click="toggleTheme" :title="'Theme: '+theme">{{ theme==='dark' ? '☀️' : '🌙' }}</button>
+  </header>
+
+  <div class="toast" v-if="toast.msg" :class="toast.kind" @click="toast.msg=''">{{ toast.msg }}</div>
+
+  <main>
+    <aside :class="{open: sidebar}">
+      <form class="search" @submit.prevent="loadKeys(true)">
+        <input v-model="pattern" placeholder="Pattern, e.g. user:*" aria-label="Key pattern">
+        <button>Scan</button>
+      </form>
+      <div class="bar">
+        <span>{{ keys.length }} shown · {{ info.dbSize ?? 0 }} in DB</span>
+        <button @click="openNew">+ New key</button>
+      </div>
+      <ul class="keys">
+        <li v-for="k in keys" :key="k.key" :class="{active: sel && sel.key===k.key}" @click="openKey(k.key)">
+          <span class="badge" :class="k.type">{{ k.type }}</span>
+          <span class="name" :title="k.key">{{ k.key }}</span>
+          <small v-if="k.ttl>=0">{{ fmtTTL(k.ttl) }}</small>
+        </li>
+        <li v-if="!keys.length && !loading" class="empty">No keys match.</li>
+      </ul>
+      <button class="more" v-if="cursor!=='0'" @click="loadKeys(false)" :disabled="loading">Load more</button>
+    </aside>
+
+    <section class="panel">
+      <div v-if="tab==='info'" class="card">
+        <h2>Server info</h2>
+        <dl class="grid">
+          <div><dt>Version</dt><dd>{{ info.version }}</dd></div>
+          <div><dt>Mode</dt><dd>{{ info.mode }}</dd></div>
+          <div><dt>Uptime</dt><dd>{{ fmtUptime(info.uptimeSeconds) }}</dd></div>
+          <div><dt>Clients</dt><dd>{{ info.clients }}</dd></div>
+          <div><dt>Memory</dt><dd>{{ info.memory }}</dd></div>
+          <div><dt>Peak memory</dt><dd>{{ info.peakMemory }}</dd></div>
+          <div><dt>Commands</dt><dd>{{ info.commands }}</dd></div>
+          <div><dt>Hit rate</dt><dd>{{ hitRate }}</dd></div>
+        </dl>
+        <h3>Keyspace</h3>
+        <p v-if="!Object.keys(info.keyspace||{}).length">All databases are empty.</p>
+        <table v-else><tr v-for="(v,k) in info.keyspace" :key="k"><td>{{ k }}</td><td><code>{{ v }}</code></td></tr></table>
+        <button @click="refresh">Refresh</button>
+      </div>
+
+      <div v-else-if="tab==='edit'" class="card">
+        <h2>{{ draft.isNew ? 'New key' : 'Edit key' }}</h2>
+        <form @submit.prevent="save">
+          <label>Name <input v-model="draft.key" :readonly="!draft.isNew" required></label>
+          <div class="row">
+            <label>Type
+              <select v-model="draft.type" :disabled="!draft.isNew" @change="resetValue">
+                <option>string</option><option>hash</option><option>list</option><option>set</option><option>zset</option>
+              </select>
+            </label>
+            <label>TTL (seconds, empty = none)
+              <input v-model="draft.ttl" type="number" min="1" placeholder="no expiry">
+            </label>
+          </div>
+
+          <label v-if="draft.type==='string'">Value <textarea v-model="draft.str" rows="8"></textarea></label>
+
+          <div v-else-if="draft.type==='hash'">
+            <div class="item" v-for="(r,i) in draft.rows" :key="i">
+              <input v-model="r.a" placeholder="field"><input v-model="r.b" placeholder="value">
+              <button type="button" class="icon" @click="draft.rows.splice(i,1)">✕</button>
+            </div>
+            <button type="button" @click="draft.rows.push({a:'',b:''})">+ Field</button>
+          </div>
+
+          <div v-else-if="draft.type==='zset'">
+            <div class="item" v-for="(r,i) in draft.rows" :key="i">
+              <input v-model="r.a" placeholder="member"><input v-model="r.b" type="number" step="any" placeholder="score">
+              <button type="button" class="icon" @click="draft.rows.splice(i,1)">✕</button>
+            </div>
+            <button type="button" @click="draft.rows.push({a:'',b:'0'})">+ Member</button>
+          </div>
+
+          <div v-else>
+            <div class="item" v-for="(r,i) in draft.rows" :key="i">
+              <input v-model="r.a" :placeholder="draft.type==='list' ? 'element' : 'member'">
+              <button type="button" class="icon" @click="draft.rows.splice(i,1)">✕</button>
+            </div>
+            <button type="button" @click="draft.rows.push({a:''})">+ Element</button>
+          </div>
+          <p class="hint" v-if="draft.truncated">⚠ Only the first 1000 elements were loaded; saving would drop the rest. Editing is disabled.</p>
+          <div class="actions">
+            <button class="primary" :disabled="draft.truncated">Save</button>
+            <button type="button" @click="cancelEdit">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div v-else-if="sel" class="card">
+        <div class="head">
+          <h2 :title="sel.key">{{ sel.key }}</h2>
+          <span class="badge" :class="sel.type">{{ sel.type }}</span>
+        </div>
+        <dl class="grid">
+          <div><dt>TTL</dt><dd>{{ sel.ttl<0 ? 'No expiry' : fmtTTL(sel.ttl) }}</dd></div>
+          <div><dt>Size</dt><dd>{{ sel.size }} {{ sel.type==='string' ? 'bytes' : 'items' }}</dd></div>
+          <div><dt>Memory</dt><dd>{{ sel.bytes ?? '?' }} B</dd></div>
+          <div><dt>Encoding</dt><dd>{{ sel.encoding }}</dd></div>
+        </dl>
+        <p class="hint" v-if="sel.truncated">Showing the first 1000 of {{ sel.size }} items.</p>
+        <pre v-if="sel.type==='string'" class="value">{{ sel.value }}</pre>
+        <table v-else-if="sel.type==='hash'"><tr><th>Field</th><th>Value</th></tr>
+          <tr v-for="(v,f) in sel.value" :key="f"><td>{{ f }}</td><td>{{ v }}</td></tr></table>
+        <table v-else-if="sel.type==='zset'"><tr><th>Score</th><th>Member</th></tr>
+          <tr v-for="z in sel.value" :key="z.member"><td>{{ z.score }}</td><td>{{ z.member }}</td></tr></table>
+        <table v-else><tr><th v-if="sel.type==='list'">#</th><th>Value</th></tr>
+          <tr v-for="(v,i) in sel.value" :key="i"><td v-if="sel.type==='list'">{{ i }}</td><td>{{ v }}</td></tr></table>
+        <div class="actions">
+          <button class="primary" @click="openEdit">Edit</button>
+          <button @click="ttlDialog=true; ttlInput=sel.ttl>0?sel.ttl:''">Set TTL</button>
+          <button class="danger" @click="del">Delete</button>
+        </div>
+      </div>
+
+      <div v-else class="card empty">Select a key on the left, or create a new one.</div>
+    </section>
+  </main>
+
+  <div class="modal" v-if="ttlDialog" @click.self="ttlDialog=false">
+    <form class="card" @submit.prevent="saveTTL">
+      <h3>Set TTL</h3>
+      <label>Seconds (empty = remove expiry) <input v-model="ttlInput" type="number" min="1" autofocus></label>
+      <div class="actions"><button class="primary">Apply</button><button type="button" @click="ttlDialog=false">Cancel</button></div>
+    </form>
+  </div>
+
+  <div class="modal" v-if="flushDialog" @click.self="flushDialog=false">
+    <form class="card" @submit.prevent="doFlush">
+      <h3>Flush database {{ db }}</h3>
+      <p>This permanently deletes <b>all {{ info.dbSize }} keys</b> in DB {{ db }}. Type <code>FLUSH</code> to confirm.</p>
+      <input v-model="flushInput" placeholder="FLUSH" autofocus>
+      <div class="actions"><button class="danger" :disabled="flushInput!=='FLUSH'">Flush</button><button type="button" @click="flushDialog=false">Cancel</button></div>
+    </form>
+  </div>
+</div>
+<script src="vue.global.prod.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

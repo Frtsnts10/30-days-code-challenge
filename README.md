@@ -11,7 +11,7 @@ Every project here is:
 
 ## 📅 Progress
 
-`22 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░
+`30 / 30` ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 
 | Day | Project | Stack | Status |
 |:---:|---|---|:---:|
@@ -32,14 +32,14 @@ Every project here is:
 | 15 | [Local LAN Chat App](day15-lan-chat) — threaded TCP server and dark-mode CustomTkinter client with chat bubbles, live online list, unique nicknames, input validation and friendly errors | Python / CustomTkinter | ✅ |
 | 16 | [Todo List REST API](day16-todo-rest-api) — per-user todos with JWT auth, Zod validation, filtering/search/sort/pagination, rate limiting and Swagger UI; includes an in-memory store for tests and demos | Node.js / Express / MongoDB | ✅ |
 | 17 | [Disk Space Analyzer](day17-disk-space-analyzer) — concurrent, dependency-free scanner with colour-coded bar charts of the largest folders, biggest files and file-type breakdown, excludes and JSON output | Go | ✅ |
-| 18 | Link in Bio Builder — aesthetic, mobile-first link page generator | HTML / CSS / JS | ⏳ |
-| 19 | URL Shortener Fullstack — short links with click statistics | FastAPI / SQLite / Jinja2 | ⏳ |
-| 20 | Smart Git Commit CLI — AI-written conventional commit messages | Node.js / OpenAI API | ⏳ |
-| 21 | PDF Merger/Splitter GUI — drag-and-drop desktop app | Java / C# | ⏳ |
-| 22 | Redis Cache Dashboard — browse, edit and delete keys, Dockerized | Go / Vue.js | ⏳ |
-| 23 | Uptime Monitor Web App — status dashboard with uptime charts | Node.js / Chart.js | ⏳ |
-| 24 | Expense Tracker Dashboard — LocalStorage state with charts | React | ⏳ |
-| 25 | Clipboard History Manager — system-tray clipboard history | Python / C# | ⏳ |
+| 18 | [Link in Bio Builder](day18-link-in-bio-builder) — Linktree-style editor with live phone preview, 6 themes, URL validation and JSON import/export; exports one self-contained, script-free `index.html` | HTML / CSS / JS | ✅ |
+| 19 | [URL Shortener Fullstack](day19-url-shortener) — short links with optional custom alias, redirect click tracking, per-link stats page (14-day chart, referrers) and a clean dark-mode UI | FastAPI / SQLite / Jinja2 | ✅ |
+| 20 | [Smart Git Commit CLI](day20-smart-git-commit) — reads the staged diff, asks an OpenAI-compatible API for a Conventional Commits message, validates it and commits after y/e/r/n confirmation; zero dependencies | Node.js / OpenAI API | ✅ |
+| 21 | [PDF Merger/Splitter GUI](day21-pdf-merger-splitter) — dark-theme desktop app with drag-and-drop, reorderable merge list and page-range / every-N splitting | Java / Swing / PDFBox | ✅ |
+| 22 | [Redis Cache Dashboard](day22-redis-cache-dashboard) — phpMyAdmin-style browser for Redis: SCAN search, view/create/edit/delete all key types, TTLs, DB switch, safe flush; Dockerfile + docker-compose | Go / Vue.js | ✅ |
+| 23 | [Uptime Monitor Web App](day23-uptime-monitor) — self-hosted monitor with background checks, 24h/7d uptime, response-time charts, incident list and dark-mode dashboard | Node.js / Express / Chart.js | ✅ |
+| 24 | [Expense Tracker Dashboard](day24-expense-tracker) — LocalStorage-backed tracker with monthly summary, SVG donut/bar charts, category budgets, CSV/JSON import & export and dark mode | React / Vite | ✅ |
+| 25 | [Clipboard History Manager](day25-clipboard-history) — system-tray clipboard history with dedupe, pinning, search, password guard and a headless CLI mode | Python / pystray | ✅ |
 | 26 | [Text-to-Speech Audiobook Web](day26-tts-audiobook-web) — upload a TXT or paste text, convert to MP3 with gTTS (online) or pyttsx3 (offline), live progress, in-browser player and download, dark mode | Python / Flask | ✅ |
 | 27 | [Ngrok-clone Lite](day27-ngrok-clone-lite) — dependency-free reverse TCP tunnel: relay server + client with token auth, port allow-list, concurrent connections, heartbeats and auto-reconnect | Go | ✅ |
 | 28 | [P2P File Drop](day28-p2p-file-drop) — dependency-free local web app to send/receive files on the same Wi-Fi: drag & drop, live upload progress, auto-refreshing list, size limit, optional auto-delete, dark mode | Python | ✅ |

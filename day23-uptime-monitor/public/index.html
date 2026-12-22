@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime Monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📡 Uptime Monitor</h1>
+  <div class="actions">
+    <span id="summary" class="muted"></span>
+    <button id="themeBtn" class="ghost" title="Toggle dark mode" aria-label="Toggle dark mode">🌓</button>
+    <button id="addBtn" class="primary">+ Add monitor</button>
+  </div>
+</header>
+<main>
+  <div id="error" class="banner" hidden></div>
+  <section id="cards" class="grid"></section>
+  <p id="empty" class="muted center" hidden>No monitors yet. Click “Add monitor” to start watching a URL.</p>
+  <h2>Incidents</h2>
+  <div id="incidents" class="panel"></div>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h3 id="dlgTitle">Add monitor</h3>
+    <label>Name <input name="name" required maxlength="80" placeholder="My website"></label>
+    <label>URL <input name="url" type="url" required placeholder="https://example.com/health"></label>
+    <div class="row">
+      <label>Interval (s) <input name="intervalSec" type="number" min="1" value="60"></label>
+      <label>Timeout (ms) <input name="timeoutMs" type="number" min="100" value="10000"></label>
+      <label>Expected status <input name="expectedStatus" type="number" min="100" max="599" value="200"></label>
+    </div>
+    <p id="formErr" class="err" role="alert"></p>
+    <div class="row end">
+      <button type="button" id="cancel" class="ghost">Cancel</button>
+      <button class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+<script src="/vendor/chart.js/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

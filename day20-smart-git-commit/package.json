@@ -1,0 +1,9 @@
+{
+  "name": "day20-smart-git-commit",
+  "version": "1.0.0",
+  "description": "AI-written Conventional Commit messages from your staged diff (Day 20 / 30)",
+  "bin": { "sgc": "src/cli.js" },
+  "scripts": { "start": "node src/cli.js", "test": "node --test" },
+  "engines": { "node": ">=20.12" },
+  "license": "MIT"
+}

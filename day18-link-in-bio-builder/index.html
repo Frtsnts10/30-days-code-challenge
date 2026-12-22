@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link in Bio Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔗 Link in Bio Builder</h1>
+  <div class="actions">
+    <button id="importBtn" class="ghost">Import JSON</button>
+    <button id="jsonBtn" class="ghost">Export JSON</button>
+    <button id="exportBtn" class="primary">⬇ Download page</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+</header>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="tabs" role="tablist">
+  <button data-tab="edit" class="on">Edit</button><button data-tab="preview">Preview</button>
+</div>
+<main class="layout" data-show="edit">
+  <section class="panel" id="editor">
+    <h2>Profile</h2>
+    <label>Name <input id="name" maxlength="60" placeholder="Ada Lovelace"></label>
+    <label>Bio <textarea id="bio" maxlength="200" rows="2" placeholder="Mathematician · writer · coffee fan"></textarea></label>
+    <div class="row">
+      <label>Avatar
+        <select id="avatarMode"><option value="initials">Initials</option><option value="url">Image URL</option></select>
+      </label>
+      <label id="avatarUrlWrap" hidden>Image URL <input id="avatarUrl" placeholder="https://…/me.jpg"></label>
+    </div>
+    <h2>Theme</h2>
+    <div id="themes" class="themes"></div>
+    <h2>Links <small id="count"></small></h2>
+    <div id="links"></div>
+    <button id="addLink" class="ghost wide">+ Add link</button>
+    <button id="reset" class="danger">Reset everything</button>
+  </section>
+  <section class="panel previewPanel">
+    <div class="phone"><iframe id="preview" title="Live preview"></iframe></div>
+  </section>
+</main>
+<script src="page.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

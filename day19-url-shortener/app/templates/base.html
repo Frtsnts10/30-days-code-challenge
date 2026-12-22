@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}URL Shortener{% endblock %}</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--fg:#1c2033;--mut:#6b7190;--acc:#4f46e5;--bd:#e3e5f0;--err:#c0262d;--ok:#16794a}
+@media(prefers-color-scheme:dark){:root{--bg:#10121c;--card:#1a1d2c;--fg:#e8eaf6;--mut:#9aa0c0;--acc:#818cf8;--bd:#2c3050;--err:#ff7b81;--ok:#4ade80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px}h1{margin:0 0 4px}a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px;margin:16px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}input{flex:1 1 200px;padding:10px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit}
+button,.btn{padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:#fff;font:inherit;cursor:pointer;text-decoration:none}
+button.ghost{background:transparent;color:var(--fg);border:1px solid var(--bd);padding:6px 10px}button.danger{color:var(--err)}
+.err{color:var(--err);margin:10px 0 0}.ok{color:var(--ok)}.mut{color:var(--mut);font-size:.9em}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 6px;border-top:1px solid var(--bd);vertical-align:middle}
+th{border-top:0;color:var(--mut);font-weight:500;font-size:.85em}td.url{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:6px;justify-content:flex-end}form.inline{margin:0}
+.big{font-size:2.4em;font-weight:700}svg text{fill:var(--mut);font-size:10px}.bar{fill:var(--acc)}
+@media(max-width:600px){td.url{display:none}th:nth-child(2){display:none}}
+</style></head><body><main>
+<header><h1><a href="/" style="text-decoration:none;color:inherit">🔗 URL Shortener</a></h1>
+<div class="mut">Shorten, share and track your links.</div></header>
+{% block body %}{% endblock %}
+</main></body></html>
